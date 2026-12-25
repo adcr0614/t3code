@@ -8,7 +8,11 @@ import {
   resolveThreadListStatus,
   type ThreadListStatus,
 } from "@t3tools/client-runtime/state/thread-status";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import {
+  scopedThreadKey,
+  scopeProjectRef,
+  scopeThreadRef,
+} from "@t3tools/client-runtime/environment";
 import { Link } from "@tanstack/react-router";
 import { FolderCodeIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, part, plural } from "gt-react";
@@ -26,6 +30,7 @@ import { WorkspacePageHeader } from "~/components/WorkspacePageHeader";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "~/components/ui/empty";
 import { SidebarInset } from "~/components/ui/sidebar";
 import { isElectron } from "~/env";
+import { useNewThreadHandler } from "~/hooks/useHandleNewThread";
 import { useNowMinute } from "~/hooks/useNowMinute";
 import { cn } from "~/lib/utils";
 import { formatRelativeTimeLabel } from "~/timestampFormat";
@@ -178,6 +183,7 @@ function StatusThreadRow({ item, nowMs }: { readonly item: StatusThread; readonl
 function ProjectCard({ data, nowMs }: { readonly data: ProjectCardData; readonly nowMs: number }) {
   const gt = useGT();
   const locale = useLocale();
+  const handleNewThread = useNewThreadHandler();
   const { project, threadCount, latestThread, statusThreads } = data;
   const lastActive = new Date(latestThread?.updatedAt ?? project.updatedAt).toLocaleDateString(
     locale,
@@ -196,17 +202,16 @@ function ProjectCard({ data, nowMs }: { readonly data: ProjectCardData; readonly
 
   return (
     <div className="flex min-h-36 flex-col gap-3 rounded-xl border border-border bg-card p-4">
-      {latestThread ? (
-        <Link
-          to="/$environmentId/$threadId"
-          params={{ environmentId: latestThread.environmentId, threadId: latestThread.id }}
-          className="-m-1 rounded-lg p-1 transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          {header}
-        </Link>
-      ) : (
-        header
-      )}
+      <button
+        type="button"
+        aria-label={gt`New thread in ${{ project: project.title }}`}
+        className="-m-1 rounded-lg p-1 text-start transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+        onClick={() => {
+          void handleNewThread(scopeProjectRef(project.environmentId, project.id));
+        }}
+      >
+        {header}
+      </button>
 
       {statusThreads.length > 0 ? (
         <ul className="-mx-2 flex flex-col">
