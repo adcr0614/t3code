@@ -23141,5 +23141,21 @@
   "b04d07a7e53f477b": "Le modèle OpenRouter qui transcrit votre dictée.",
   "e7099a2abf7a2773": "tts synthèse vocale parler lecture à voix haute voix lecture Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Suivi des demandes de fusion ", ["references"]],
-  "8aa9ad39cfb09049": "Le relais limite les mises à jour d'activité de l'agent provenant de cet environnement."
+  "8aa9ad39cfb09049": "Le relais limite les mises à jour d'activité de l'agent provenant de cet environnement.",
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " fil"],
+        "other": [["count"], " fils"]
+      }
+    ]
+  ],
+  "1bedcfd5a5bfea1f": "Fil d’Ariane du tableau de bord",
+  "7a7bcc462afcffb4": "Tableau de bord",
+  "21e93d10957d1819": "Tableau de bord",
+  "2a0d922f648c73b8": "Ouvrir le tableau de bord",
+  "ff21bf868aca8d58": "En pause",
+  "a53320865d20b1b0": "Ouvert"
 }

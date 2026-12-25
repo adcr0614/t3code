@@ -1,5 +1,6 @@
+import { useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
-import { HistoryIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { HistoryIcon, LayoutGridIcon, SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -10,7 +11,8 @@ import {
 
 import { cn } from "~/lib/utils";
 import { Button } from "../ui/button";
-import { SidebarInput, SidebarMenuButton } from "../ui/sidebar";
+import { useHiddenNavigationEntries } from "~/hooks/useHiddenNavigationEntries";
+import { SidebarInput, SidebarMenuButton, useSidebarMobile } from "../ui/sidebar";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Menu, MenuTrigger, MenuPopup, MenuItem, MenuItemLabel, MenuSeparator } from "../ui/menu";
 import { useSearchQueryHistoryStore } from "../../searchQueryHistoryStore";
@@ -128,6 +130,7 @@ export function SidebarThreadHeader({
       </div>
       <div className="flex shrink-0 items-center">
         {hasProjects ? projectScope : null}
+        <SidebarDashboardButton />
         <SidebarHeaderIconButton
           label={gt`New thread`}
           tooltip={
@@ -151,6 +154,27 @@ export function SidebarThreadHeader({
         </SidebarHeaderIconButton>
       </div>
     </div>
+  );
+}
+
+/** Opens the project dashboard; hidden with the other optional sidebar links. */
+function SidebarDashboardButton() {
+  const gt = useGT();
+  const navigate = useNavigate();
+  const { isMobile, setOpenMobile } = useSidebarMobile();
+  const [hiddenEntries] = useHiddenNavigationEntries();
+  if (hiddenEntries.includes("dashboard")) return null;
+  const label = gt({ context: "sidebar link to cards for each project" })`Dashboard`;
+  return (
+    <SidebarHeaderIconButton
+      label={label}
+      onClick={() => {
+        if (isMobile) setOpenMobile(false);
+        void navigate({ to: "/dashboard" });
+      }}
+    >
+      <LayoutGridIcon />
+    </SidebarHeaderIconButton>
   );
 }
 

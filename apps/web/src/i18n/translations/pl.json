@@ -24671,5 +24671,23 @@
   "b04d07a7e53f477b": "Model OpenRouter, który transkrybuje Twoje dyktowanie.",
   "e7099a2abf7a2773": "tts text to speech synteza mowy czytanie na głos czytaj mów głos odtwarzanie Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Obserwowanie pull requestów ", ["references"]],
-  "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska."
+  "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska.",
+  "d95855c349d15cb6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " wątek"],
+        "few": [["count"], " wątki"],
+        "many": [["count"], " wątków"],
+        "other": [["count"], " wątku"]
+      }
+    ]
+  ],
+  "1bedcfd5a5bfea1f": "Ścieżka nawigacji pulpitu",
+  "7a7bcc462afcffb4": "Pulpit",
+  "21e93d10957d1819": "Pulpit",
+  "2a0d922f648c73b8": "Otwórz pulpit",
+  "ff21bf868aca8d58": "Odłożony",
+  "a53320865d20b1b0": "Otwarty"
 }
