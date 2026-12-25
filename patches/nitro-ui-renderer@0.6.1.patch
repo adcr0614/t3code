@@ -1585,10 +1585,10 @@ index 2cff4bcb5a48e0c54830fad217fa65b1406efdaa..131d4ac12232323bd8f4fa8b0bb85700
  }
 diff --git a/Sources/NitroUIRenderer/Components/List/NativeListLayout.swift b/Sources/NitroUIRenderer/Components/List/NativeListLayout.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..b03f677ae7c9b8d88c6f87a2374bd384752db765
+index 0000000000000000000000000000000000000000..59b3a9d8888d8284be3d85db00776d499c7a55d3
 --- /dev/null
 +++ b/Sources/NitroUIRenderer/Components/List/NativeListLayout.swift
-@@ -0,0 +1,167 @@
+@@ -0,0 +1,187 @@
 +internal import UIKit
 +
 +/// Stacks rows vertically at the heights the list last measured, or its estimate for new rows.
@@ -1596,6 +1596,23 @@ index 0000000000000000000000000000000000000000..b03f677ae7c9b8d88c6f87a2374bd384
 +/// UICollectionViewFlowLayout keeps its own copy of self-sized heights. When a chat grew it could
 +/// briefly lay out from a stale copy, putting the row being read at the top of the content.
 +final class NativeListLayout: UICollectionViewLayout {
++  // MEASUREMENT ONLY, never merged: counts layout queries and attribute objects made, shown on screen.
++  static var debugCalls = 0
++  static var debugMade = 0
++  static let debugLabel: UILabel = {
++    let label = UILabel(frame: CGRect(x: 60, y: 44, width: 280, height: 16))
++    label.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
++    label.backgroundColor = .yellow
++    label.textColor = .black
++    label.isAccessibilityElement = true
++    return label
++  }()
++  static func debugShow(in view: UIView?) {
++    guard let window = view?.window else { return }
++    if debugLabel.superview !== window { window.addSubview(debugLabel) }
++    debugLabel.text = "LAE calls=\(debugCalls) made=\(debugMade)"
++    debugLabel.accessibilityLabel = debugLabel.text
++  }
 +  /// `heights[i]` is row i's height and `starts[i]` its top edge. `starts` has one more entry, the content's end.
 +  private var heights: [CGFloat] = []
 +  private var starts: [CGFloat] = [0]
@@ -1653,12 +1670,15 @@ index 0000000000000000000000000000000000000000..b03f677ae7c9b8d88c6f87a2374bd384
 +    let row = indexPath.item
 +    guard heights.indices.contains(row) else { return nil }
 +    let attributes = UICollectionViewLayoutAttributes(forCellWith: indexPath)
++    Self.debugMade += 1
 +    attributes.frame = CGRect(x: insets.left, y: starts[row], width: list?.crossAxisSize ?? 0, height: heights[row])
 +    return attributes
 +  }
 +
 +  override func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
 +    reloadIfNeeded()
++    Self.debugCalls += 1
++    Self.debugShow(in: collectionView)
 +    // The first row that ends below the top of the rect.
 +    var low = 0
 +    var high = heights.count
